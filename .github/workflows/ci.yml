@@ -10,7 +10,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
+  lint-typecheck-build:
+    name: "Lint, typecheck and build"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
