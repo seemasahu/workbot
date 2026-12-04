@@ -38,3 +38,20 @@ to `main` and on every pull request.
   `pnpm check` and fix everything that fails. Never disable lint rules
   (`eslint-disable`, config changes), use `any`, or add `@ts-ignore` /
   `@ts-expect-error` to make it pass. Fix the code instead.
+
+## Claude Code setup
+
+Everything below lives in `.claude/`.
+
+- **Skills** (`.claude/skills`)
+  - `/component`: scaffold a React component with a render test.
+  - `/api-route`: scaffold an API route with Zod schemas and tests.
+  - `/pre-deploy`: run the checks to pass before a deploy.
+  - `/pr-review`: review a pull request or the current branch with the 3
+    reviewer agents and merge their findings into one review.
+- **Reviewer agents** (`.claude/agents`): `bug-hunter`,
+  `performance-reviewer` and `security-reviewer`. Each reviews a diff from its
+  own angle only.
+- **Format hook** (`.claude/settings.json`): after every `Edit` or `Write`, a
+  `PostToolUse` hook runs `pnpm exec prettier --write --ignore-unknown` on the
+  edited file. Do not format by hand after an edit.
