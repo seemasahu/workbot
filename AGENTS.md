@@ -49,6 +49,8 @@ Everything below lives in `.claude/`.
   - `/pre-deploy`: run the checks to pass before a deploy.
   - `/pr-review`: review a pull request or the current branch with the 3
     reviewer agents and merge their findings into one review.
+  - `/ticket`: run one Linear ticket through the full loop, from spec to
+    deploy. Run tickets with `/ticket <WB-id>`.
 - **Reviewer agents** (`.claude/agents`): `bug-hunter`,
   `performance-reviewer` and `security-reviewer`. Each reviews a diff from its
   own angle only.
