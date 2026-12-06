@@ -1,0 +1,54 @@
+import { z } from "zod";
+
+export const teams = ["engineering", "design", "marketing", "operations"] as const;
+export const priorities = ["low", "medium", "high"] as const;
+export const statuses = ["open", "in_progress", "done"] as const;
+
+export const defaultPriority = "medium" satisfies (typeof priorities)[number];
+export const defaultStatus = "open" satisfies (typeof statuses)[number];
+
+/** What a caller sends to create a request. Trims text and fills in defaults. */
+export const newRequestSchema = z.object({
+  title: z.string().trim().min(1, "Title is required"),
+  details: z.string().trim(),
+  team: z.enum(teams),
+  priority: z.enum(priorities).default(defaultPriority),
+  status: z.enum(statuses).default(defaultStatus),
+});
+
+/** A request as it is stored. */
+export const requestSchema = newRequestSchema.extend({
+  id: z.string().min(1),
+  /** ISO 8601 timestamp. */
+  createdAt: z.string().min(1),
+});
+
+/** Input of `createRequest`: `priority` and `status` are optional. */
+export type NewRequest = z.input<typeof newRequestSchema>;
+/** Named WorkRequest because `Request` is the Web API type. */
+export type WorkRequest = z.infer<typeof requestSchema>;
+
+// The list lives on globalThis so it survives module reloads in `pnpm dev`.
+const globalStore = globalThis as typeof globalThis & {
+  workbotRequests?: WorkRequest[];
+};
+const requests = (globalStore.workbotRequests ??= []);
+
+/**
+ * Validates the input and stores a new request.
+ * Throws a ZodError, and stores nothing, when the input is invalid.
+ */
+export function createRequest(input: unknown): WorkRequest {
+  const request: WorkRequest = {
+    ...newRequestSchema.parse(input),
+    id: crypto.randomUUID(),
+    createdAt: new Date().toISOString(),
+  };
+  requests.push(request);
+  return { ...request };
+}
+
+/** All requests, newest first. Returns copies, so callers cannot change the store. */
+export function listRequests(): WorkRequest[] {
+  return requests.map((request) => ({ ...request })).reverse();
+}
