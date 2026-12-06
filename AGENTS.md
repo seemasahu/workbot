@@ -55,3 +55,5 @@ Everything below lives in `.claude/`.
 - **Format hook** (`.claude/settings.json`): after every `Edit` or `Write`, a
   `PostToolUse` hook runs `pnpm exec prettier --write --ignore-unknown` on the
   edited file. Do not format by hand after an edit.
+
+The project uses the Linear, GitHub and Figma MCP servers from `.mcp.json` at the repo root.
