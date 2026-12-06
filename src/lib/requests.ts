@@ -9,10 +9,15 @@ export const defaultStatus = "open" satisfies (typeof statuses)[number];
 
 /** What a caller sends to create a request. Trims text and fills in defaults. */
 export const newRequestSchema = z.object({
-  title: z.string().trim().min(1, "Title is required"),
-  details: z.string().trim(),
-  team: z.enum(teams),
-  priority: z.enum(priorities).default(defaultPriority),
+  // The limits keep one request small: the store holds every request in memory.
+  title: z
+    .string()
+    .trim()
+    .min(1, "Title is required")
+    .max(200, "Title must be 200 characters or fewer"),
+  details: z.string().trim().max(5000, "Details must be 5,000 characters or fewer"),
+  team: z.enum(teams, "Choose a team"),
+  priority: z.enum(priorities, "Choose a priority").default(defaultPriority),
   status: z.enum(statuses).default(defaultStatus),
 });
 
