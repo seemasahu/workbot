@@ -8,6 +8,9 @@ export function SiteHeader() {
           WorkBot
         </Link>
         <nav aria-label="Main" className="flex gap-4 text-sm text-muted-foreground">
+          <Link href="/requests" className="hover:text-foreground">
+            Requests
+          </Link>
           <Link href="/settings" className="hover:text-foreground">
             Settings
           </Link>
