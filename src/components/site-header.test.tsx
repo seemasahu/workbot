@@ -15,6 +15,6 @@ describe("SiteHeader", () => {
   });
 
   it("links to the settings page", () => {
-    expect(html).toContain('href="/settings"');
+    expect(html).toContain('href="/admin/settings"');
   });
 });

@@ -11,7 +11,10 @@ export default function Home() {
             WorkBot
           </Link>
           <nav aria-label="Main">
-            <Link href="/settings" className="text-sm text-muted-foreground hover:text-foreground">
+            <Link
+              href="/admin/settings"
+              className="text-sm text-muted-foreground hover:text-foreground"
+            >
               Settings
             </Link>
           </nav>
@@ -27,7 +30,7 @@ export default function Home() {
         </p>
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg">
-            <Link href="/settings">Settings</Link>
+            <Link href="/admin/settings">Settings</Link>
           </Button>
           <Button asChild size="lg" variant="outline">
             {/* Plain <a>: /api/health is a route handler, not a page. */}
