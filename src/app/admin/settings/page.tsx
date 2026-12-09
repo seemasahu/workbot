@@ -17,7 +17,7 @@ export default function SettingsPage() {
   const variant = envVariant[config.env as keyof typeof envVariant] ?? "outline";
 
   return (
-    <main className="mx-auto w-full max-w-xl px-6 py-16">
+    <main className="max-w-xl">
       <h1 className="mb-6 text-2xl font-semibold tracking-tight">Settings</h1>
       <Card>
         <CardHeader>
