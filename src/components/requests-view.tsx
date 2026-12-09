@@ -31,7 +31,7 @@ const statusVariant: Record<WorkRequest["status"], BadgeVariant> = {
 const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
 /** "in_progress" becomes "In progress". */
-function label(value: string) {
+export function label(value: string) {
   return value.charAt(0).toUpperCase() + value.slice(1).replaceAll("_", " ");
 }
 
