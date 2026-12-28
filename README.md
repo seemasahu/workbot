@@ -1,30 +1,100 @@
-# plank-fde-training
+# WorkBot
 
-Your project for Plank's [AI FDE Course](https://joinplank.com/ai-fde-course).
+WorkBot is an enterprise workflow platform. People submit work requests (title,
+details, team, priority), and admins track them in a list and an overview
+dashboard.
 
-One repository for the whole course. Day 1 scaffolds it, and every day after
-adds to it: WorkBot, an enterprise workflow platform, grows here week by week.
-There are no per-day folders. The project is the deliverable.
+## Aim
 
-## How verification works
+- Give teams one place to raise and track internal work requests.
+- Give admins a clear view of what is open, by status and by how recent it is.
+- Expose the same data through a typed JSON API, and later through an MCP
+  server, so tools and AI agents can read it too.
+- Learn by building: each day adds a real, verified slice of the product.
 
-When you finish a day, open the day's page in the course and press
-**Verify Day N**. Plank reads this public repository (it never writes to it)
-and checks whether the commits since your last verified day are broadly that
-day's work. What the day ships is the yardstick, and partial progress counts.
-Days verify in order.
+## Tech stack
 
-Keep commits small and messages honest. They are what the check reads.
+| Tool                     | What it is for                                                                                                                           |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Next.js 16 (App Router)  | One framework for pages, API routes and server actions, so frontend and backend live in one app.                                         |
+| React 19                 | Builds the UI from components. Server Components by default, client components only where needed.                                        |
+| TypeScript               | Static types catch mistakes before the code runs.                                                                                        |
+| Zod                      | Validates data at runtime (form input, API bodies) and infers the TypeScript type from the same schema, so there is one source of truth. |
+| Tailwind CSS 4           | Utility classes for styling, with no separate CSS files to maintain.                                                                     |
+| shadcn/ui                | Copy-in UI components (button, table, card...) that we own and can edit.                                                                 |
+| Radix UI (`radix-ui`)    | Unstyled, accessible primitives (focus, keyboard, ARIA) that shadcn/ui components are built on.                                          |
+| class-variance-authority | Defines component variants (e.g. button sizes and colors) in a typed way.                                                                |
+| `cn`                     | Joins and merges Tailwind class names without conflicts.                                                                                 |
+| lucide-react             | Icon set used across the UI.                                                                                                             |
+| tw-animate-css           | Animation utilities for Tailwind, used by shadcn/ui components.                                                                          |
+| Vitest                   | Fast unit and render tests, run with `pnpm test`.                                                                                        |
+| ESLint                   | Finds bugs and bad patterns. CI fails on any warning.                                                                                    |
+| Prettier                 | One code format for everyone. A hook formats files after each edit.                                                                      |
+| pnpm                     | Fast, disk-efficient package manager.                                                                                                    |
+| GitHub Actions           | Runs `pnpm check` on every pull request and every push to `main`.                                                                        |
+
+## Run it
+
+```
+pnpm install
+pnpm dev        # frontend and backend together at http://localhost:3000
+```
+
+| Command       | What it does                                                      |
+| ------------- | ----------------------------------------------------------------- |
+| `pnpm dev`    | Start the dev server.                                             |
+| `pnpm test`   | Run the Vitest tests.                                             |
+| `pnpm check`  | ESLint, Prettier check, typecheck, then build. Must pass to ship. |
+| `pnpm format` | Rewrite files with Prettier.                                      |
+
+## How routing works
+
+Next.js routes by folder under `src/app`. The file name decides what a folder does:
+
+- `page.tsx` makes a URL a page (frontend).
+- `route.ts` makes a URL an API endpoint (backend). It exports a function per
+  HTTP method, such as `GET` and `POST`.
+- `layout.tsx` wraps every page below it.
+
+| URL               | File                              | Kind            |
+| ----------------- | --------------------------------- | --------------- |
+| `/`               | `src/app/page.tsx`                | Page            |
+| `/requests`       | `src/app/requests/page.tsx`       | Page            |
+| `/requests/new`   | `src/app/requests/new/page.tsx`   | Page            |
+| `/admin`          | `src/app/admin/page.tsx`          | Page            |
+| `/admin/settings` | `src/app/admin/settings/page.tsx` | Page            |
+| `/api/health`     | `src/app/api/health/route.ts`     | API             |
+| `/api/requests`   | `src/app/api/requests/route.ts`   | API (GET, POST) |
+
+`/settings` redirects to `/admin/settings` (set in `next.config.ts`). The
+intake form uses a Server Action (`src/app/requests/new/actions.ts`) instead of
+calling the API.
 
 ## Structure
 
-Yours to decide. From Week 6 the course moves WorkBot into a config-first
-monorepo, so a layout with room for several apps and shared packages saves a
-move later.
+```
+src/
+  app/            Routes: pages, layouts, API route handlers, server actions
+    admin/        Admin area with its own side navigation
+    api/          Backend endpoints (health, requests)
+    requests/     Requests list and intake form
+  components/     App components (header, footer, forms, admin views)
+    ui/           shadcn/ui primitives (button, card, table, input...)
+  lib/            Shared code: config (the only reader of process.env),
+                  request model and storage, utilities
+docs/             Backlog and planning notes
+.claude/          Claude Code skills, reviewer agents and hooks
+```
 
-## Your profile
+Everything that touches requests goes through `src/lib/requests.ts`, so the
+pages, the Server Action and the API share one schema and one store. Requests
+are kept in memory for now, so they reset when the server restarts.
 
-Every verified day appears on your public profile at
-`joinplank.com/fde/<your-github-login>`, with what you shipped and the skills
-it added. The repository description links to it; add the same link as the
-repository's website so it shows under the name.
+## Status
+
+Done: app scaffold, check script and CI, health endpoint, settings page,
+request model, intake form, requests list, requests API, admin shell, admin
+overview, settings moved to `/admin/settings`.
+
+Next: request detail page, status change endpoint, filters, CSV export, then
+Postgres and an MCP server. See `docs/backlog.md`.
