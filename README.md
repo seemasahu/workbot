@@ -33,6 +33,17 @@ dashboard.
 | pnpm                     | Fast, disk-efficient package manager.                                                                                                    |
 | GitHub Actions           | Runs `pnpm check` on every pull request and every push to `main`.                                                                        |
 
+## Links
+
+| What               | Where                                       |
+| ------------------ | ------------------------------------------- |
+| Production site    | https://workbot-ten.vercel.app              |
+| Health check       | https://workbot-ten.vercel.app/api/health   |
+| Vercel dashboard   | https://vercel.com/workbot1/workbot         |
+| Linear (team `WB`) | https://linear.app/simsimbot/team/WB/active |
+| GitHub repository  | https://github.com/seemasahu/workbot        |
+| Backlog            | [`docs/backlog.md`](docs/backlog.md)        |
+
 ## Run it
 
 ```
