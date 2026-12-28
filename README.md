@@ -101,6 +101,43 @@ Everything that touches requests goes through `src/lib/requests.ts`, so the
 pages, the Server Action and the API share one schema and one store. Requests
 are kept in memory for now, so they reset when the server restarts.
 
+## MCP servers
+
+MCP (Model Context Protocol) lets Claude Code use other tools directly. The
+project registers three remote servers in `.mcp.json` at the repo root. The file
+is committed, so everyone gets the same list.
+
+| Server | Used for                                                       |
+| ------ | -------------------------------------------------------------- |
+| Linear | Read tickets and set their status (`/ticket` steps 1 and 8).   |
+| GitHub | Branches, pull requests, diffs and merges.                     |
+| Figma  | Read design frames when a ticket links one (`/ticket` step 2). |
+
+### Use them as a team member
+
+1. Clone the repo and start Claude Code in it.
+2. Claude Code asks whether to trust the servers in `.mcp.json`. Approve them.
+   Your choice is saved in `.claude/settings.local.json`, which is personal and
+   not committed.
+3. Sign in to each server once. Run `/mcp`, pick the server and follow the
+   browser login. The servers use your own account, so you see only what your
+   Linear, GitHub and Figma accounts can see.
+4. Check that `/mcp` lists all three as connected.
+
+### Add a new server
+
+1. Add it to `.mcp.json`, either by hand or with
+   `claude mcp add --scope project --transport http <name> <url>`.
+2. Start a new session, approve it, and sign in with `/mcp`.
+3. If a skill or agent should use it, say so in that skill's instructions. An
+   agent can use an MCP tool only if the tool is in its `tools:` line.
+4. Update the table above, and the MCP line in `AGENTS.md`.
+5. Commit `.mcp.json` and the docs in a pull request. Teammates then repeat
+   steps 2 and 3 of "Use them as a team member" for the new server.
+
+Never put tokens or API keys in `.mcp.json`, because it is committed. The
+servers above sign in through the browser, so none are needed.
+
 ## Status
 
 Done: app scaffold, check script and CI, health endpoint, settings page,
