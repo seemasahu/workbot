@@ -11,13 +11,13 @@ for a later day.
 | WB-2  | Check script and CI                      | S    | Done    |
 | WB-3  | Health endpoint and config module        | S    | Done    |
 | WB-4  | Settings page                            | S    | Done    |
-| WB-5  | Request data model                       | M    | Todo    |
-| WB-6  | Intake form                              | M    | Todo    |
-| WB-7  | Requests list                            | M    | Todo    |
-| WB-8  | Requests API                             | M    | Todo    |
-| WB-9  | Admin shell                              | S    | Todo    |
-| WB-10 | Admin overview                           | M    | Todo    |
-| WB-11 | Move settings to /admin/settings         | S    | Todo    |
+| WB-5  | Request data model                       | M    | Done    |
+| WB-6  | Intake form                              | M    | Done    |
+| WB-7  | Requests list                            | M    | Done    |
+| WB-8  | Requests API                             | M    | Done    |
+| WB-9  | Admin shell                              | S    | Done    |
+| WB-10 | Admin overview                           | M    | Done    |
+| WB-11 | Move settings to /admin/settings         | S    | Done    |
 | WB-12 | Request detail page                      | S    | Backlog |
 | WB-13 | Status change endpoint                   | M    | Backlog |
 | WB-14 | Filter requests by team and priority     | M    | Backlog |
@@ -55,55 +55,55 @@ for a later day.
 - [x] The page shows the value of `config.env` in a badge.
 - [x] The page shows the value of `config.commit`.
 
-## Day 3: requests and admin (Todo)
+## Day 3: requests and admin (Done)
 
 ## WB-5: Request data model
 
-- [ ] The Zod schema accepts an object with `title`, `details`, `team` and `priority`, and the module exports the type inferred from it.
-- [ ] `createRequest` trims leading and trailing whitespace from `title` and `details` before storing them.
-- [ ] `createRequest` fills in the default priority and the default status when they are not given.
-- [ ] `createRequest` rejects an empty `title` and an unknown `priority` with a validation error, and `listRequests` then returns the list unchanged.
+- [x] The Zod schema accepts an object with `title`, `details`, `team` and `priority`, and the module exports the type inferred from it.
+- [x] `createRequest` trims leading and trailing whitespace from `title` and `details` before storing them.
+- [x] `createRequest` fills in the default priority and the default status when they are not given.
+- [x] `createRequest` rejects an empty `title` and an unknown `priority` with a validation error, and `listRequests` then returns the list unchanged.
 
 The list lives in memory on `globalThis`, so it survives hot reloads in `pnpm dev`.
 
 ## WB-6: Intake form
 
-- [ ] `GET /requests/new` renders a form with an `Input` for title, a `Textarea` for details and a `NativeSelect` each for team and priority.
-- [ ] Submitting a valid form adds exactly one request and redirects to `/requests`.
-- [ ] Submitting an invalid form adds no request and shows an error message next to each invalid field.
-- [ ] After a failed submit, the fields still hold the values the user typed.
+- [x] `GET /requests/new` renders a form with an `Input` for title, a `Textarea` for details and a `NativeSelect` each for team and priority.
+- [x] Submitting a valid form adds exactly one request and redirects to `/requests`.
+- [x] Submitting an invalid form adds no request and shows an error message next to each invalid field.
+- [x] After a failed submit, the fields still hold the values the user typed.
 
 ## WB-7: Requests list
 
-- [ ] `GET /requests` renders a `Table` with one row per request, newest first.
-- [ ] Each row shows a badge for priority and a badge for status.
-- [ ] With no requests, the page shows an empty-state message instead of the table.
-- [ ] The page has a button that links to `/requests/new`, and the site header has a link to `/requests`.
+- [x] `GET /requests` renders a `Table` with one row per request, newest first.
+- [x] Each row shows a badge for priority and a badge for status.
+- [x] With no requests, the page shows an empty-state message instead of the table.
+- [x] The page has a button that links to `/requests/new`, and the site header has a link to `/requests`.
 
 ## WB-8: Requests API
 
-- [ ] `GET /api/requests` returns status 200 and a body that parses through the list response schema.
-- [ ] `POST /api/requests` with a valid body returns status 201 and a body that parses through the request response schema.
-- [ ] `POST /api/requests` with an invalid body returns status 400 and a body that parses through the error response schema, and adds no request.
-- [ ] The route validates input with the same schema that `createRequest` uses, imported and not copied.
+- [x] `GET /api/requests` returns status 200 and a body that parses through the list response schema.
+- [x] `POST /api/requests` with a valid body returns status 201 and a body that parses through the request response schema.
+- [x] `POST /api/requests` with an invalid body returns status 400 and a body that parses through the error response schema, and adds no request.
+- [x] The route validates input with the same schema that `createRequest` uses, imported and not copied.
 
 ## WB-9: Admin shell
 
-- [ ] `GET /admin` returns status 200 inside a layout that has a side navigation.
-- [ ] The side navigation has links to `/admin` and `/admin/settings`.
-- [ ] The link for the current page is marked with `aria-current="page"`.
+- [x] `GET /admin` returns status 200 inside a layout that has a side navigation.
+- [x] The side navigation has links to `/admin` and `/admin/settings`.
+- [x] The link for the current page is marked with `aria-current="page"`.
 
 ## WB-10: Admin overview
 
-- [ ] `/admin` shows one card per request status, each with the number of requests in that status.
-- [ ] A status with no requests shows a count of 0.
-- [ ] `/admin` lists the 5 most recently created requests, newest first.
+- [x] `/admin` shows one card per request status, each with the number of requests in that status.
+- [x] A status with no requests shows a count of 0.
+- [x] `/admin` lists the 5 most recently created requests, newest first.
 
 ## WB-11: Move settings to /admin/settings
 
-- [ ] `GET /admin/settings` returns status 200 and shows the environment badge and the commit.
-- [ ] `GET /settings` redirects to `/admin/settings`.
-- [ ] No link in the app points to `/settings`.
+- [x] `GET /admin/settings` returns status 200 and shows the environment badge and the commit.
+- [x] `GET /settings` redirects to `/admin/settings`.
+- [x] No link in the app points to `/settings`.
 
 ## Day 4: parallel features (Backlog)
 
