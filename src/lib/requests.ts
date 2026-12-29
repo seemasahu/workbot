@@ -57,3 +57,8 @@ export function createRequest(input: unknown): WorkRequest {
 export function listRequests(): WorkRequest[] {
   return requests.map((request) => ({ ...request })).reverse();
 }
+
+/** The stored requests, oldest first, without copying. For lookup modules: do not change them. */
+export function storedRequests(): readonly WorkRequest[] {
+  return requests;
+}
