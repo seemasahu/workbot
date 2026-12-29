@@ -13,6 +13,12 @@ There are two stops: after the spec (step 3) and before the merge (step 7). At a
 
 If `$0` is empty or is not a ticket id such as `WB-5`, ask for the id and do nothing else.
 
+## Worktree mode
+
+Before step 1, check whether you are in a linked git worktree: `git rev-parse --git-dir` and `git rev-parse --git-common-dir` print different paths.
+
+In a linked worktree, **never run `git switch main` or `git checkout main`**, in any step, unless the orchestrator (the user, from the main folder) tells you to. `main` is checked out in the main folder, so git refuses, and the branch of this worktree is the one to work on until the end. Where a step below differs for a worktree, it says "In a worktree". The main folder's session, the orchestrator, pulls `main` and removes the worktree after the merge.
+
 ## 1. Pick the ticket
 
 1. Read `$0` through the Linear MCP server: title, description, acceptance criteria, links and attachments.
@@ -21,6 +27,8 @@ If `$0` is empty or is not a ticket id such as `WB-5`, ask for the id and do not
 4. Create a branch named `<lowercase id>-<short-slug>`, for example `wb-5-request-model`. The slug is 2 to 4 words from the title.
 
 If the working tree has uncommitted changes to tracked files, stop and say so before switching branches.
+
+In a worktree, replace steps 3 and 4 with `git fetch origin`. The worktree already has its branch, so keep it and do not create another. Say which branch you are on.
 
 ## 2. Design
 
@@ -70,14 +78,17 @@ Both must pass. Fix the code, not the checks: the rules in `AGENTS.md` under "Do
    - **Review findings**: each finding from step 5 with how it was handled.
 3. Wait for CI with `gh pr checks --watch`. If a check fails, fix it, push and wait again.
 
+In a worktree, before you push, run `git fetch origin && git merge origin/main` so the branch includes tickets merged meanwhile. Fix any conflict, then run `pnpm test` and `pnpm check` again. Do not edit `README.md` or `docs/backlog.md` in a ticket PR: the orchestrator updates them once, after all tickets are merged.
+
 **STOP.** When CI is green, give the PR link and ask "Merge?". Do not merge without a yes.
 
 ## 8. Deploy
 
 Only after the user says yes:
 
-1. Run `gh pr merge --merge`.
-2. Run `git switch main && git pull`.
-3. Wait for the Vercel production deploy. Take the production URL from `gh repo view --json homepageUrl`. The deploy is live when `<production URL>/api/health` returns a `commit` that `git rev-parse HEAD` starts with (the endpoint returns a short SHA). Check every 30 seconds for up to 10 minutes. If it is still not live, say so and stop without setting the issue to Done.
+1. Run `gh pr merge --merge`. In a worktree, do not add `--delete-branch`: it makes `gh` switch the local checkout to `main`.
+2. Run `git switch main && git pull`. In a worktree, skip this and run `git fetch origin` instead. Stay on your branch.
+3. Wait for the Vercel production deploy. Take the production URL from `gh repo view --json homepageUrl`. The deploy is live when `<production URL>/api/health` returns a `commit` that `git rev-parse HEAD` starts with (the endpoint returns a short SHA). In a worktree, use `git rev-parse origin/main` instead of `HEAD`. Check every 30 seconds for up to 10 minutes. If it is still not live, say so and stop without setting the issue to Done.
 4. Print the production URL of the feature, for example `<production URL>/requests/new`, so the user can try it once. For a ticket with no page or endpoint of its own, print the production URL and say what to look at.
 5. Set the Linear issue to **Done**.
+6. In a worktree, finish by saying "Merged and deployed, ready for cleanup". Do not remove the worktree or the branch yourself.
