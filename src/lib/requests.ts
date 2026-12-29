@@ -57,3 +57,51 @@ export function createRequest(input: unknown): WorkRequest {
 export function listRequests(): WorkRequest[] {
   return requests.map((request) => ({ ...request })).reverse();
 }
+
+/** The filters the list page supports. A missing field means "any". */
+export type RequestFilters = {
+  team?: (typeof teams)[number];
+  priority?: (typeof priorities)[number];
+};
+
+function firstValue(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+/** Reads `team` and `priority` from search params. Unknown values are ignored; the first of repeated values wins. */
+export function parseFilters(
+  params: Record<string, string | string[] | undefined>,
+): RequestFilters {
+  const team = teams.find((value) => value === firstValue(params.team));
+  const priority = priorities.find((value) => value === firstValue(params.priority));
+  return { team, priority };
+}
+
+/** The requests that match every filter that is set, in the order given. */
+export function filterRequests(
+  requests: readonly WorkRequest[],
+  filters: RequestFilters,
+): WorkRequest[] {
+  return requests.filter(
+    (request) =>
+      (!filters.team || request.team === filters.team) &&
+      (!filters.priority || request.priority === filters.priority),
+  );
+}
+
+/** The stored requests, oldest first, without copying. For lookup modules: do not change them. */
+export function storedRequests(): readonly WorkRequest[] {
+  return requests;
+}
+
+/** Changes the status of a stored request. Returns a copy, or undefined for an unknown id. */
+export function setRequestStatus(
+  id: string,
+  status: WorkRequest["status"],
+): WorkRequest | undefined {
+  const request = requests.find((item) => item.id === id);
+  if (!request) return undefined;
+
+  request.status = status;
+  return { ...request };
+}

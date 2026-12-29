@@ -15,13 +15,13 @@ import type { WorkRequest } from "@/lib/requests";
 
 type BadgeVariant = ComponentProps<typeof Badge>["variant"];
 
-const priorityVariant: Record<WorkRequest["priority"], BadgeVariant> = {
+export const priorityVariant: Record<WorkRequest["priority"], BadgeVariant> = {
   high: "destructive",
   medium: "secondary",
   low: "outline",
 };
 
-const statusVariant: Record<WorkRequest["status"], BadgeVariant> = {
+export const statusVariant: Record<WorkRequest["status"], BadgeVariant> = {
   open: "default",
   in_progress: "secondary",
   done: "outline",
@@ -51,7 +51,28 @@ export function RequestsView({ children }: { children: ReactNode }) {
 }
 
 /** One row per request, in the order given, or the empty state when there are none. */
-export function RequestsTable({ requests }: { requests: readonly WorkRequest[] }) {
+export function RequestsTable({
+  requests,
+  filtered = false,
+}: {
+  requests: readonly WorkRequest[];
+  /** True when a filter is set, so an empty list means "no match", not "no requests". */
+  filtered?: boolean;
+}) {
+  if (requests.length === 0 && filtered) {
+    return (
+      <div className="rounded-lg border border-dashed px-6 py-12 text-center text-sm text-muted-foreground">
+        <p>No matching requests.</p>
+        <Link
+          href="/requests"
+          className="mt-2 inline-block text-primary underline-offset-4 hover:underline"
+        >
+          Clear filters
+        </Link>
+      </div>
+    );
+  }
+
   if (requests.length === 0) {
     return (
       <p className="rounded-lg border border-dashed px-6 py-12 text-center text-sm text-muted-foreground">
