@@ -58,6 +58,11 @@ export function listRequests(): WorkRequest[] {
   return requests.map((request) => ({ ...request })).reverse();
 }
 
+/** The stored requests, oldest first, without copying. For lookup modules: do not change them. */
+export function storedRequests(): readonly WorkRequest[] {
+  return requests;
+}
+
 /** Changes the status of a stored request. Returns a copy, or undefined for an unknown id. */
 export function setRequestStatus(
   id: string,

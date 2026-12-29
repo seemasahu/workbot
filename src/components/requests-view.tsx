@@ -15,13 +15,13 @@ import type { WorkRequest } from "@/lib/requests";
 
 type BadgeVariant = ComponentProps<typeof Badge>["variant"];
 
-const priorityVariant: Record<WorkRequest["priority"], BadgeVariant> = {
+export const priorityVariant: Record<WorkRequest["priority"], BadgeVariant> = {
   high: "destructive",
   medium: "secondary",
   low: "outline",
 };
 
-const statusVariant: Record<WorkRequest["status"], BadgeVariant> = {
+export const statusVariant: Record<WorkRequest["status"], BadgeVariant> = {
   open: "default",
   in_progress: "secondary",
   done: "outline",
