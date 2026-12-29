@@ -1,6 +1,7 @@
 :root {
   --fg: #171717;
   --muted: #5c5c5c;
+  --faint: #8a8a8a;
   --bg: #ffffff;
   --line: #e5e5e5;
 }
@@ -9,6 +10,7 @@
   :root {
     --fg: #ededed;
     --muted: #a3a3a3;
+    --faint: #7a7a7a;
     --bg: #0a0a0a;
     --line: #262626;
   }
@@ -23,51 +25,88 @@ body {
   color: var(--fg);
   background: var(--bg);
   font-family:
+    var(--font-geist-sans),
     system-ui,
     -apple-system,
     "Segoe UI",
     sans-serif;
   line-height: 1.6;
-}
-
-main,
-header > div,
-footer > div {
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 1.5rem;
-}
-
-header,
-footer {
-  border-bottom: 1px solid var(--line);
-}
-
-footer {
-  border-top: 1px solid var(--line);
-  border-bottom: 0;
-  color: var(--muted);
-  font-size: 0.875rem;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
   color: inherit;
 }
 
-.button {
-  display: inline-block;
-  padding: 0.6rem 1.1rem;
-  border-radius: 0.5rem;
-  background: var(--fg);
-  color: var(--bg);
-  text-decoration: none;
-  font-weight: 600;
+.page {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
-.muted {
+.hero {
+  padding: 6rem 0 4.5rem;
+}
+
+.brand {
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+  color: var(--faint);
+}
+
+.hero h1 {
+  max-width: 22ch;
+  margin: 0 0 1.75rem;
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.lede {
+  max-width: 36rem;
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.75;
   color: var(--muted);
 }
 
-ul.features {
-  padding-left: 1.2rem;
+.open-app {
+  display: inline-block;
+  margin-top: 2rem;
+  font-size: 0.95rem;
+  color: var(--fg);
+  text-underline-offset: 0.25em;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  padding: 3rem 0 5rem;
+  border-top: 1px solid var(--line);
+}
+
+.features h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.features p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+@media (max-width: 48rem) {
+  .hero {
+    padding: 4rem 0 3rem;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
 }

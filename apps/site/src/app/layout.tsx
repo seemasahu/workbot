@@ -1,29 +1,26 @@
 import type { Metadata } from "next";
+import { Geist } from "next/font/google";
 
 import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
   title: {
     default: "WorkBot",
     template: "%s | WorkBot",
   },
-  description: "WorkBot is an enterprise workflow platform for requests, approvals and hand-offs.",
+  description:
+    "WorkBot takes in the requests that operations, finance and support teams receive, and keeps the company's policies where everyone can read them.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <body>
-        <header>
-          <div>
-            <strong>WorkBot</strong>
-          </div>
-        </header>
-        {children}
-        <footer>
-          <div>&copy; WorkBot</div>
-        </footer>
-      </body>
+    <html lang="en" className={geistSans.variable}>
+      <body>{children}</body>
     </html>
   );
 }
