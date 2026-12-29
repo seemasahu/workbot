@@ -153,9 +153,23 @@ servers above sign in through the browser, so none are needed.
 
 ## Status
 
-Done: app scaffold, check script and CI, health endpoint, settings page,
-request model, intake form, requests list, requests API, admin shell, admin
-overview, settings moved to `/admin/settings`.
+Updated 2026-12-28.
 
-Next: request detail page, status change endpoint, filters, CSV export, then
-Postgres and an MCP server. See `docs/backlog.md`.
+Done:
+
+- Foundation: scaffold, check script and CI, health endpoint, settings page.
+- Requests: data model, intake form, list, API, detail page (`/requests/<id>`),
+  status change endpoint (`PATCH /api/requests/<id>`), filters by team and
+  priority, CSV export (`/api/requests/export`).
+- Admin: shell, overview, settings at `/admin/settings`.
+- Repo: pnpm workspace with two apps (`apps/app`, `apps/site`), one lockfile,
+  worktree-safe `/ticket` skill, folder-level `CLAUDE.md` for API routes.
+
+Left:
+
+- Link request titles to their detail pages, status buttons on the detail page,
+  filters as links with a status filter.
+- Policies: 7 more sample files, a reader module, `/policies` pages.
+- Fix the 404 status for an unknown request id on production.
+- A Vercel project for the public site.
+- Later: Postgres and an MCP server. See `docs/backlog.md` for the full list.

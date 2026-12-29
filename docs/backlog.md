@@ -18,10 +18,10 @@ for a later day.
 | WB-9  | Admin shell                              | S    | Done    |
 | WB-10 | Admin overview                           | M    | Done    |
 | WB-11 | Move settings to /admin/settings         | S    | Done    |
-| WB-12 | Request detail page                      | S    | Backlog |
-| WB-13 | Status change endpoint                   | M    | Backlog |
-| WB-14 | Filter requests by team and priority     | M    | Backlog |
-| WB-15 | CSV export of requests                   | S    | Backlog |
+| WB-12 | Request detail page                      | S    | Done    |
+| WB-13 | Status change endpoint                   | M    | Done    |
+| WB-14 | Filter requests by team and priority     | M    | Done    |
+| WB-15 | CSV export of requests                   | S    | Done    |
 | WB-16 | Database client                          | M    | Backlog |
 | WB-17 | Idempotent requests schema               | S    | Backlog |
 | WB-18 | Move the request store to Postgres       | M    | Backlog |
@@ -105,7 +105,7 @@ The list lives in memory on `globalThis`, so it survives hot reloads in `pnpm de
 - [x] `GET /settings` redirects to `/admin/settings`.
 - [x] No link in the app points to `/settings`.
 
-## Day 4: parallel features (Backlog)
+## Day 4: parallel features (Done, with follow-ups below)
 
 These four tickets can be built at the same time. Each one adds its own new
 files and edits no file that another one touches; only WB-14 edits the
@@ -115,34 +115,34 @@ requests list page.
 
 Owns: a new `/requests/[id]` route and a new lookup-by-id module.
 
-- [ ] `GET /requests/<id>` for an existing request returns status 200 and shows its title, details, team, priority and status.
-- [ ] `GET /requests/<id>` for an unknown id returns status 404.
-- [ ] The page has a link back to `/requests`.
+- [x] `GET /requests/<id>` for an existing request returns status 200 and shows its title, details, team, priority and status.
+- [ ] `GET /requests/<id>` for an unknown id returns status 404. (Production answers 200 with the not-found page. Found 2026-12-28, not fixed yet.)
+- [x] The page has a link back to `/requests`.
 
 ## WB-13: Status change endpoint
 
 Owns: a new `PATCH /api/requests/[id]` route and a new status-update module.
 
-- [ ] `PATCH /api/requests/<id>` with a valid `status` returns status 200 and the updated request.
-- [ ] `PATCH /api/requests/<id>` with an unknown `status` returns status 400 and leaves the request unchanged.
-- [ ] `PATCH /api/requests/<id>` for an unknown id returns status 404.
+- [x] `PATCH /api/requests/<id>` with a valid `status` returns status 200 and the updated request.
+- [x] `PATCH /api/requests/<id>` with an unknown `status` returns status 400 and leaves the request unchanged.
+- [x] `PATCH /api/requests/<id>` for an unknown id returns status 404.
 
 ## WB-14: Filter requests by team and priority
 
 Owns: the requests list page and a new filter component.
 
-- [ ] `GET /requests?team=<team>` shows only the requests for that team.
-- [ ] `GET /requests?priority=<priority>` shows only the requests with that priority.
-- [ ] With both parameters set, the list shows only the requests that match both.
-- [ ] A filter that matches nothing shows a "no matching requests" message and a link that clears the filters.
+- [x] `GET /requests?team=<team>` shows only the requests for that team.
+- [x] `GET /requests?priority=<priority>` shows only the requests with that priority.
+- [x] With both parameters set, the list shows only the requests that match both.
+- [x] A filter that matches nothing shows a "no matching requests" message and a link that clears the filters.
 
 ## WB-15: CSV export of requests
 
 Owns: a new `GET /api/requests/export` route and a new CSV module.
 
-- [ ] `GET /api/requests/export` returns status 200 with content type `text/csv`.
-- [ ] The first line is a header row, followed by one line per request.
-- [ ] A title that contains a comma, a double quote or a line break comes back unchanged when the CSV is parsed.
+- [x] `GET /api/requests/export` returns status 200 with content type `text/csv`.
+- [x] The first line is a header row, followed by one line per request.
+- [x] A title that contains a comma, a double quote or a line break comes back unchanged when the CSV is parsed.
 
 ## Day 5: Postgres and MCP (Backlog)
 
@@ -179,3 +179,17 @@ Owns: a new `GET /api/requests/export` route and a new CSV module.
 - [ ] `get_request` returns a tool error, not a crash, for an unknown id.
 - [ ] `.mcp.json` registers the server, so a new Claude Code session lists the WorkBot tools.
 - [ ] `AGENTS.md` names the server, its two tools and the command that starts it.
+
+## Follow-ups (what is left from Days 3 and 4)
+
+Updated 2026-12-28.
+
+- [x] Repo is a pnpm workspace: `apps/app` (WorkBot) and `apps/site` (public site), one lockfile.
+- [x] Four Day 4 worktrees removed and pruned.
+- [x] Home page no longer draws two headers.
+- [ ] Link each request title in the list to `/requests/<id>`, and add a Requests button on the home page.
+- [ ] Status buttons on the detail page, using a Server Action that calls `refresh()` (the API exists, the UI does not).
+- [ ] Filters as rows of links, with a status filter (today: select boxes for team and priority).
+- [ ] Policies: 8 Markdown files with front matter (1 sample exists: `expenses`), one reader module, `/policies`, `/policies/<slug>`, then `content/policies/CLAUDE.md`.
+- [ ] Proxy: `decodeURIComponent` throws on a bad id such as `/requests/%`, and an unknown id returns 200 on production.
+- [ ] Create a Vercel project for `apps/site` (Root Directory `apps/site`).
