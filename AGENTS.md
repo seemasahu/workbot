@@ -59,3 +59,9 @@ Everything below lives in `.claude/`.
   edited file. Do not format by hand after an edit.
 
 The project uses the Linear, GitHub and Figma MCP servers from `.mcp.json` at the repo root.
+
+## Folder-level instructions
+
+A `CLAUDE.md` inside a folder holds the rules for that folder only. Claude Code
+loads it the first time it reads or edits a file there, so read the nearest one
+before changing code in that folder. Today: `src/app/api/CLAUDE.md` (API routes).
