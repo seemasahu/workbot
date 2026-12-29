@@ -48,58 +48,71 @@ dashboard.
 
 ```
 pnpm install
-pnpm dev        # frontend and backend together at http://localhost:3000
+pnpm dev:app    # frontend and backend together at http://localhost:3000
+pnpm dev:site   # the public site at http://localhost:3001
 ```
 
-| Command       | What it does                                                      |
-| ------------- | ----------------------------------------------------------------- |
-| `pnpm dev`    | Start the dev server.                                             |
-| `pnpm test`   | Run the Vitest tests.                                             |
-| `pnpm check`  | ESLint, Prettier check, typecheck, then build. Must pass to ship. |
-| `pnpm format` | Rewrite files with Prettier.                                      |
+| Command                        | What it does                                                                     |
+| ------------------------------ | -------------------------------------------------------------------------------- |
+| `pnpm dev:app`                 | Start the app.                                                                   |
+| `pnpm dev:site`                | Start the public site.                                                           |
+| `pnpm test`                    | Run the Vitest tests of every app.                                               |
+| `pnpm check`                   | ESLint, Prettier check, typecheck, then build, for both apps. Must pass to ship. |
+| `pnpm format`                  | Rewrite files with Prettier.                                                     |
+| `pnpm --filter <app> <script>` | Run one script in one app, for example `pnpm --filter site build`.               |
 
 ## How routing works
 
-Next.js routes by folder under `src/app`. The file name decides what a folder does:
+Next.js routes by folder under `apps/app/src/app`. The file name decides what a folder does:
 
 - `page.tsx` makes a URL a page (frontend).
 - `route.ts` makes a URL an API endpoint (backend). It exports a function per
   HTTP method, such as `GET` and `POST`.
 - `layout.tsx` wraps every page below it.
 
-| URL               | File                              | Kind            |
-| ----------------- | --------------------------------- | --------------- |
-| `/`               | `src/app/page.tsx`                | Page            |
-| `/requests`       | `src/app/requests/page.tsx`       | Page            |
-| `/requests/new`   | `src/app/requests/new/page.tsx`   | Page            |
-| `/admin`          | `src/app/admin/page.tsx`          | Page            |
-| `/admin/settings` | `src/app/admin/settings/page.tsx` | Page            |
-| `/api/health`     | `src/app/api/health/route.ts`     | API             |
-| `/api/requests`   | `src/app/api/requests/route.ts`   | API (GET, POST) |
+| URL               | File                                       | Kind            |
+| ----------------- | ------------------------------------------ | --------------- |
+| `/`               | `apps/app/src/app/page.tsx`                | Page            |
+| `/requests`       | `apps/app/src/app/requests/page.tsx`       | Page            |
+| `/requests/new`   | `apps/app/src/app/requests/new/page.tsx`   | Page            |
+| `/admin`          | `apps/app/src/app/admin/page.tsx`          | Page            |
+| `/admin/settings` | `apps/app/src/app/admin/settings/page.tsx` | Page            |
+| `/api/health`     | `apps/app/src/app/api/health/route.ts`     | API             |
+| `/api/requests`   | `apps/app/src/app/api/requests/route.ts`   | API (GET, POST) |
 
 `/settings` redirects to `/admin/settings` (set in `next.config.ts`). The
-intake form uses a Server Action (`src/app/requests/new/actions.ts`) instead of
+intake form uses a Server Action (`apps/app/src/app/requests/new/actions.ts`) instead of
 calling the API.
 
 ## Structure
 
+The repo is a pnpm workspace with two Next.js apps. They share nothing yet;
+shared packages come later. One `pnpm-lock.yaml` at the root covers both apps:
+its `importers` section lists each app, and `pnpm install --frozen-lockfile`
+fails if a `package.json` and the lockfile disagree.
+
 ```
-src/
-  app/            Routes: pages, layouts, API route handlers, server actions
-    admin/        Admin area with its own side navigation
-    api/          Backend endpoints (health, requests)
-    requests/     Requests list and intake form
-  components/     App components (header, footer, forms, admin views)
-    ui/           shadcn/ui primitives (button, card, table, input...)
-  lib/            Shared code: config (the only reader of process.env),
-                  request model and storage, utilities
-docs/             Backlog and planning notes
-.claude/          Claude Code skills, reviewer agents and hooks
+apps/
+  app/              The WorkBot app (what the rest of this README describes)
+    src/
+      app/          Routes: pages, layouts, API route handlers, server actions
+        admin/      Admin area with its own side navigation
+        api/        Backend endpoints (health, requests)
+        requests/   Requests list and intake form
+      components/   App components (header, footer, forms, admin views)
+        ui/         shadcn/ui primitives (button, card, table, input...)
+      lib/          Shared code: config (the only reader of process.env),
+                    request model and storage, utilities
+    content/        Sample policy files
+  site/             The public site: tells visitors what WorkBot does
+docs/               Backlog and planning notes
+.claude/            Claude Code skills, reviewer agents and hooks
+pnpm-workspace.yaml Lists the apps (apps/*)
 ```
 
-Everything that touches requests goes through `src/lib/requests.ts`, so the
-pages, the Server Action and the API share one schema and one store. Requests
-are kept in memory for now, so they reset when the server restarts.
+Everything that touches requests goes through `apps/app/src/lib/requests.ts`, so
+the pages, the Server Action and the API share one schema and one store.
+Requests are kept in memory for now, so they reset when the server restarts.
 
 ## MCP servers
 

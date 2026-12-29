@@ -1,12 +1,12 @@
 ---
 name: api-route
-description: Create a new WorkBot API route in src/app/api/<name> with Zod request and response schemas (types.ts), a validated route handler per HTTP method (route.ts) and Vitest tests (route.test.ts). Use when asked to add, create or scaffold an API route, endpoint or route handler.
+description: Create a new WorkBot API route in apps/app/src/app/api/<name> with Zod request and response schemas (types.ts), a validated route handler per HTTP method (route.ts) and Vitest tests (route.test.ts). Use when asked to add, create or scaffold an API route, endpoint or route handler.
 argument-hint: <name> [methods]
 ---
 
 # Create an API route
 
-Create the route handler `src/app/api/$0/route.ts`, its Zod schemas and its tests.
+Create the route handler `apps/app/src/app/api/$0/route.ts`, its Zod schemas and its tests.
 
 - **Route name**: `$0`
 - **All arguments**: `$ARGUMENTS`
@@ -17,14 +17,14 @@ Create the route handler `src/app/api/$0/route.ts`, its Zod schemas and its test
 - The name must be one lowercase kebab-case path segment, e.g. `widgets` or `audit-logs`. Convert `AuditLogs`, `audit_logs` or `audit logs` to `audit-logs`. Below, `<name>` means this converted name.
 - Every argument after the name is an HTTP method, in any case and separated by spaces or commas: `widgets get,post` and `widgets GET POST` mean the same. With no methods, create `GET` only.
 - Supported methods: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`. For any other method, stop and say so.
-- If `src/app/api/<name>/` already exists, stop and say so. Do not overwrite it.
+- If `apps/app/src/app/api/<name>/` already exists, stop and say so. Do not overwrite it.
 
 ## 2. Read the pattern first
 
-- `src/app/api/health/route.ts`: the style example. Named `export async function <METHOD>`, Web `Request` and `Response.json`, no default export, short comments that explain why.
+- `apps/app/src/app/api/health/route.ts`: the style example. Named `export async function <METHOD>`, Web `Request` and `Response.json`, no default export, short comments that explain why.
 - `AGENTS.md`: the project rules. It tells you to read the Route Handlers guide in `node_modules/next/dist/docs/` before writing code. Do that, because this Next.js version differs from older ones.
 
-## 3. Create `src/app/api/<name>/types.ts`
+## 3. Create `apps/app/src/app/api/<name>/types.ts`
 
 Zod schemas for every request and response, and the types inferred from them with `z.infer`. Never write a type by hand that a schema can give you.
 
@@ -64,7 +64,7 @@ export type ErrorResponse = z.infer<typeof errorResponseSchema>;
 - Keep only the request schemas and types of the methods you are creating.
 - If the user described the resource, use its real fields in `resourceSchema`. Otherwise keep `id` and `name`.
 
-## 4. Create `src/app/api/<name>/route.ts`
+## 4. Create `apps/app/src/app/api/<name>/route.ts`
 
 One exported function per method, and nothing else exported: Next.js rejects other exports from a route file. This is the file with all five methods. Keep the helpers, and delete the handlers and imports of methods you are not creating.
 
@@ -200,7 +200,7 @@ Rules that must hold for every handler:
 - Do not use `any`. Leave the body as `unknown` until `safeParse` has narrowed it.
 - The `store` map is placeholder data. If the user named a real data source, use it instead. If not, keep the map and say in your report that it is a placeholder.
 
-## 5. Create `src/app/api/<name>/route.test.ts`
+## 5. Create `apps/app/src/app/api/<name>/route.test.ts`
 
 Call the handlers directly with a `Request`. One test per method, plus one test with invalid input that expects 400.
 

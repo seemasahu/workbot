@@ -23,13 +23,13 @@ The four checks below have already run. Each block holds the command's output, a
 ## 3. console.log
 
 ```
-!`grep -rn "console.log" src/ 2>&1; echo "exit code: $?"`
+!`grep -rn "console.log" apps/app/src/ 2>&1; echo "exit code: $?"`
 ```
 
 ## 4. Environment variables
 
 ```
-!`node -e 'const fs=require("fs");if(fs.existsSync(".env.local"))process.loadEnvFile(".env.local");const names=fs.readFileSync(".env.example","utf8").split(/\r?\n/).map(l=>l.match(/^\s*(?:export\s+)?([A-Za-z_]\w*)/)).filter(Boolean).map(m=>m[1]);const missing=names.filter(n=>process.env[n]===undefined||process.env[n]==="");console.log(missing.length?"Missing: "+missing.join(", "):"All "+names.length+" variables in .env.example are set");process.exit(missing.length?1:0)' 2>&1; echo "exit code: $?"`
+!`node -e 'const fs=require("fs");if(fs.existsSync("apps/app/.env.local"))process.loadEnvFile("apps/app/.env.local");const names=fs.readFileSync("apps/app/.env.example","utf8").split(/\r?\n/).map(l=>l.match(/^\s*(?:export\s+)?([A-Za-z_]\w*)/)).filter(Boolean).map(m=>m[1]);const missing=names.filter(n=>process.env[n]===undefined||process.env[n]==="");console.log(missing.length?"Missing: "+missing.join(", "):"All "+names.length+" variables in .env.example are set");process.exit(missing.length?1:0)' 2>&1; echo "exit code: $?"`
 ```
 
 ## How to judge each check
@@ -52,7 +52,7 @@ Output only this, and nothing else: no heading, no introduction, no advice, no o
    | Check | Result | Reason |
    | ----- | ------ | ------ |
    - **Result** is `PASS` or `FAIL`.
-   - **Reason** is short, at most about ten words, and taken from the output: for example `12 tests passed`, `2 type errors in src/lib/config.ts`, `3 calls, first at src/app/page.tsx:14`, `Missing: DATABASE_URL`.
+   - **Reason** is short, at most about ten words, and taken from the output: for example `12 tests passed`, `2 type errors in apps/app/src/lib/config.ts`, `3 calls, first at apps/app/src/app/page.tsx:14`, `Missing: DATABASE_URL`.
 
 2. One line with the verdict: `READY` if all four checks pass, otherwise `NOT READY`.
 

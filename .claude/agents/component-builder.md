@@ -1,6 +1,6 @@
 ---
 name: component-builder
-description: Builds a WorkBot React component by following the component skill. Use when a ticket needs a new component in src/components.
+description: Builds a WorkBot React component by following the component skill. Use when a ticket needs a new component in apps/app/src/components.
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: sonnet
 skills: component

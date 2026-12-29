@@ -51,9 +51,9 @@ Write a short spec in the chat, not in a file:
 Build what the agreed spec says, and nothing more.
 
 - Follow `AGENTS.md` and the patterns already in the code.
-- Components: follow `src/components/site-header.tsx` and its test.
+- Components: follow `apps/app/src/components/site-header.tsx` and its test.
 - API routes: follow the `/api-route` skill (`types.ts` with Zod schemas, `route.ts`, `route.test.ts`).
-- UI: use the shadcn components in `src/components/ui`. Add a missing one with the shadcn CLI and do not write it by hand.
+- UI: use the shadcn components in `apps/app/src/components/ui`. Add a missing one with the shadcn CLI and do not write it by hand.
 
 ## 5. Review
 
