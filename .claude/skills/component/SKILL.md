@@ -1,6 +1,6 @@
 ---
 name: component
-description: Create a new WorkBot React component in src/components, built from the shadcn primitives in src/components/ui, with a Vitest render test beside it. Use when asked to add, create or scaffold a component.
+description: Create a new WorkBot React component in apps/app/src/components, built from the shadcn primitives in apps/app/src/components/ui, with a Vitest render test beside it. Use when asked to add, create or scaffold a component.
 argument-hint: <Name>
 ---
 
@@ -17,29 +17,29 @@ Create the component named in `$ARGUMENTS` and a render test for it.
   - `userCard` → `user-card`
   - `user card` → `user-card`
   - `API Status` → `api-status`
-- If `src/components/<kebab-name>.tsx` already exists, stop and say so. Do not overwrite it.
+- If `apps/app/src/components/<kebab-name>.tsx` already exists, stop and say so. Do not overwrite it.
 
 ## 2. Read the pattern first
 
 Read these files and match their style exactly: named export, imports, Tailwind classes and test structure.
 
-- `src/components/site-header.tsx`
-- `src/components/site-header.test.tsx`
+- `apps/app/src/components/site-header.tsx`
+- `apps/app/src/components/site-header.test.tsx`
 - `AGENTS.md` (project rules)
-- The primitives you plan to use in `src/components/ui/` (currently `button.tsx`, `card.tsx` and `badge.tsx`), to see their exports and variants.
+- The primitives you plan to use in `apps/app/src/components/ui/` (currently `button.tsx`, `card.tsx` and `badge.tsx`), to see their exports and variants.
 
-## 3. Create `src/components/<kebab-name>.tsx`
+## 3. Create `apps/app/src/components/<kebab-name>.tsx`
 
 - `export function <PascalName>(…)` as a named export. No default export.
-- Build it from the shadcn primitives in `src/components/ui`, imported with the `@/components/ui/...` alias. Do not copy their markup or styles.
-  - If a primitive you need is missing, add it with `pnpm exec shadcn add <primitive> --yes`. Never write one by hand.
+- Build it from the shadcn primitives in `apps/app/src/components/ui`, imported with the `@/components/ui/...` alias. Do not copy their markup or styles.
+  - If a primitive you need is missing, add it with `pnpm --filter app exec shadcn add <primitive> --yes`. Never write one by hand.
 - Use Tailwind for layout, with theme tokens such as `text-muted-foreground` and `border`, as in `site-header.tsx`.
 - Make it a Server Component by default. Add `"use client"` only if it needs state, effects, event handlers or browser APIs.
 - Use `next/link` for links to pages. Use a plain `<a>` for route handlers such as `/api/health`.
 - Do not read `process.env`. Import values from `@/lib/config`.
 - Type props explicitly. Do not use `any`.
 
-## 4. Create `src/components/<kebab-name>.test.tsx`
+## 4. Create `apps/app/src/components/<kebab-name>.test.tsx`
 
 Follow `site-header.test.tsx`:
 

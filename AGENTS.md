@@ -15,11 +15,19 @@ using TypeScript, Tailwind CSS and shadcn/ui, managed with pnpm.
 
 ## Commands
 
-| Command      | What it does                                                                         |
-| ------------ | ------------------------------------------------------------------------------------ |
-| `pnpm dev`   | Start the dev server at http://localhost:3000.                                       |
-| `pnpm check` | ESLint (zero warnings), Prettier check, `next typegen` + `tsc --noEmit`, then build. |
-| `pnpm build` | Production build.                                                                    |
+| Command                        | What it does                                                                                        |
+| ------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `pnpm dev:app`                 | Start the app at http://localhost:3000.                                                             |
+| `pnpm dev:site`                | Start the public site at http://localhost:3001.                                                     |
+| `pnpm check`                   | ESLint (zero warnings), Prettier check, `next typegen` + `tsc --noEmit`, then build, for both apps. |
+| `pnpm test`                    | Run the Vitest tests of every app.                                                                  |
+| `pnpm --filter <app> <script>` | Run one script in one app, for example `pnpm --filter site build`.                                  |
+
+The repo is a pnpm workspace with two Next.js apps that share nothing yet:
+`apps/app` (the WorkBot app) and `apps/site` (the public site). One
+`pnpm-lock.yaml` at the root covers both. All paths below are inside `apps/app`
+unless they say otherwise. The Next.js docs for the app are in
+`apps/app/node_modules/next/dist/docs/`.
 
 `pnpm format` rewrites files with Prettier. CI runs `pnpm check` on every push
 to `main` and on every pull request.
@@ -64,4 +72,4 @@ The project uses the Linear, GitHub and Figma MCP servers from `.mcp.json` at th
 
 A `CLAUDE.md` inside a folder holds the rules for that folder only. Claude Code
 loads it the first time it reads or edits a file there, so read the nearest one
-before changing code in that folder. Today: `src/app/api/CLAUDE.md` (API routes).
+before changing code in that folder. Today: `apps/app/src/app/api/CLAUDE.md` (API routes).
