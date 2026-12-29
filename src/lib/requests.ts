@@ -62,3 +62,15 @@ export function listRequests(): WorkRequest[] {
 export function storedRequests(): readonly WorkRequest[] {
   return requests;
 }
+
+/** Changes the status of a stored request. Returns a copy, or undefined for an unknown id. */
+export function setRequestStatus(
+  id: string,
+  status: WorkRequest["status"],
+): WorkRequest | undefined {
+  const request = requests.find((item) => item.id === id);
+  if (!request) return undefined;
+
+  request.status = status;
+  return { ...request };
+}
