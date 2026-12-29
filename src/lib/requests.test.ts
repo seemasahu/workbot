@@ -5,7 +5,9 @@ import {
   createRequest,
   defaultPriority,
   defaultStatus,
+  filterRequests,
   listRequests,
+  parseFilters,
   newRequestSchema,
   type NewRequest,
 } from "@/lib/requests";
@@ -68,5 +70,51 @@ describe("request data model", () => {
       }),
     ).toThrow(ZodError);
     expect(listRequests()).toEqual(before);
+  });
+});
+
+describe("request filters", () => {
+  const make = (team: NewRequest["team"], priority: NewRequest["priority"]) =>
+    createRequest({ title: `${team} ${priority}`, details: "", team, priority });
+  const requests = [
+    make("design", "high"),
+    make("design", "low"),
+    make("engineering", "high"),
+    make("operations", "medium"),
+  ];
+
+  it("GET /requests?team=<team> shows only the requests for that team", () => {
+    const filters = parseFilters({ team: "design" });
+
+    expect(filters).toEqual({ team: "design", priority: undefined });
+    expect(filterRequests(requests, filters).map((request) => request.title)).toEqual([
+      "design high",
+      "design low",
+    ]);
+  });
+
+  it("GET /requests?priority=<priority> shows only the requests with that priority", () => {
+    const filters = parseFilters({ priority: "high" });
+
+    expect(filterRequests(requests, filters).map((request) => request.title)).toEqual([
+      "design high",
+      "engineering high",
+    ]);
+  });
+
+  it("with both parameters set, the list shows only the requests that match both", () => {
+    const filters = parseFilters({ team: "design", priority: "high" });
+
+    expect(filterRequests(requests, filters).map((request) => request.title)).toEqual([
+      "design high",
+    ]);
+  });
+
+  it("ignores unknown values and uses the first of repeated values", () => {
+    expect(parseFilters({ team: "nope", priority: ["low", "high"] })).toEqual({
+      team: undefined,
+      priority: "low",
+    });
+    expect(filterRequests(requests, {})).toHaveLength(requests.length);
   });
 });

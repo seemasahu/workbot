@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { createRequest, listRequests, type WorkRequest } from "@/lib/requests";
 
+import { RequestsFilter } from "./requests-filter";
 import { RequestsTable, RequestsView } from "./requests-view";
 import { SiteHeader } from "./site-header";
 
@@ -94,5 +95,24 @@ describe("requests list", () => {
 
     const header = renderToStaticMarkup(<SiteHeader />);
     expect(header).toContain('href="/requests"');
+  });
+
+  it('a filter that matches nothing shows a "no matching requests" message and a link that clears the filters', () => {
+    const html = renderToStaticMarkup(<RequestsTable requests={[]} filtered />);
+
+    expect(html).toContain("No matching requests");
+    expect(html).toMatch(/<a[^>]*href="\/requests"[^>]*>Clear filters<\/a>/);
+    expect(html).not.toContain("<table");
+  });
+
+  it("the filter form has a team select and a priority select showing the current filters", () => {
+    const html = renderToStaticMarkup(
+      <RequestsFilter filters={{ team: "design", priority: "high" }} />,
+    );
+
+    expect(html).toMatch(/<select[^>]*name="team"/);
+    expect(html).toMatch(/<select[^>]*name="priority"/);
+    expect(html).toMatch(/<option[^>]*value="design"[^>]*selected/);
+    expect(html).toMatch(/<option[^>]*value="high"[^>]*selected/);
   });
 });
